@@ -2,427 +2,291 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Musk Meter</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Musk Meter Pro</title>
 <style>
-:root{
-  --bg:#0b1020;
-  --card:#1b2438;
-  --border:#334155;
-  --text:#f8fafc;
-  --green:#22c55e;
-  --yellow:#eab308;
-  --orange:#f97316;
-  --red:#ef4444;
-}
-
-*{
-  box-sizing:border-box;
-}
-
-body{
-  margin:0;
-  padding:25px;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Segoe UI,Arial,sans-serif;
-}
-
-.container{
-  max-width:1000px;
-  margin:auto;
-}
-
-.card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:18px;
-  padding:24px;
-  margin-bottom:20px;
-}
-
-h1{
-  text-align:center;
-  margin-top:0;
-  margin-bottom:25px;
-}
-
-table{
-  width:100%;
-  border-collapse:collapse;
-}
-
-td{
-  padding:14px;
-  border-bottom:1px solid var(--border);
-}
-
-input{
-  width:100%;
-  padding:12px;
-  border-radius:10px;
-  border:1px solid var(--border);
-  background:#0f172a;
-  color:white;
-  font-size:16px;
-}
-
-.result{
-  text-align:right;
-  font-weight:bold;
-}
-
-.countdown-label{
-  text-align:center;
-  font-size:20px;
-}
-
-.countdown{
-  text-align:center;
-  font-size:72px;
-  font-weight:bold;
-  margin-top:10px;
-}
-
-.status{
-  text-align:center;
-  font-size:34px;
-  font-weight:bold;
-}
-
-.green{color:var(--green);}
-.yellow{color:var(--yellow);}
-.orange{color:var(--orange);}
-.red{color:var(--red);}
+  * { box-sizing: border-box; }
+  body { font-family: Segoe UI, sans-serif; background: #0b1020; color: #fff; margin: 0; padding: 16px; }
+  .card { background: #1b2438; padding: 20px; border-radius: 16px; margin: 12px auto; max-width: 1000px; }
+  h1, h2 { margin: 0 0 12px; }
+  h2 { font-size: 20px; }
+  .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  label { display: block; font-size: 14px; margin-bottom: 4px; }
+  input, textarea { width: 100%; padding: 10px; background: #0f172a; color: #fff; border: 1px solid #334155; border-radius: 8px; font: inherit; }
+  textarea { min-height: 90px; resize: vertical; }
+  button { background: #334155; color: #fff; border: 0; border-radius: 8px; padding: 10px 14px; cursor: pointer; font: inherit; }
+  .nota { color: #94a3b8; font-size: 13px; margin: 8px 0 0; }
+  .aviso { color: #fbbf24; }
+  .big { text-align: center; font-size: clamp(32px, 8vw, 56px); font-weight: 700; }
+  .centro { text-align: center; }
+  .faixa { border: 1px solid #334155; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+  .faixa .campos { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+  .resultado { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 12px; }
+  .resultado b { display: block; font-size: 22px; }
+  .resultado span { color: #94a3b8; font-size: 13px; }
+  .linha { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
+  .bar { height: 22px; background: #111827; border-radius: 12px; overflow: hidden; margin-top: 12px; }
+  .fill { height: 100%; background: #22c55e; width: 0; }
+  .status { text-align: center; font-size: 26px; font-weight: 700; }
 </style>
 </head>
 <body>
 
-<div class="container">
-
 <div class="card">
-
-<h1>🚀 Musk Meter</h1>
-
-<table>
-
-<tr>
-<td>Atual</td>
-<td><input id="atual" type="number" value="6"></td>
-</tr>
-
-<tr>
-<td>Alvo</td>
-<td><input id="alvo" type="number" value="40"></td>
-</tr>
-
-<tr>
-<td>Data Final</td>
-<td><input id="fim" type="date"></td>
-</tr>
-
-<tr>
-<td>Média Histórica / Dia</td>
-<td><input id="media" type="number" step="0.1" value="43.6"></td>
-</tr>
-
-</table>
-
+  <h1>🚀 Musk Meter Pro</h1>
+  <div class="campos">
+    <div><label for="atual">Contagem atual</label><input id="atual" type="number" min="0" step="1" value="6"></div>
+    <div><label for="fim">Data final</label><input id="fim" type="date"></div>
+  </div>
+  <p class="nota">O prazo é o meio-dia de Nova York: <span id="horaFim">escolha a data</span></p>
 </div>
 
 <div class="card">
-
-<div class="countdown-label">
-Tempo Restante (encerramento às 14:00)
-</div>
-
-<div id="countdown" class="countdown">
---
-</div>
-
-</div>
-
-<div class="card">
-
-<table>
-
-<tr>
-<td>Horas Restantes</td>
-<td class="result" id="horasRestantes">-</td>
-</tr>
-
-<tr>
-<td>Distância</td>
-<td class="result" id="distancia">-</td>
-</tr>
-
-<tr>
-<td>Ritmo Necessário (/h)</td>
-<td class="result" id="ritmoNecessario">-</td>
-</tr>
-
-<tr>
-<td>Ritmo Histórico (/h)</td>
-<td class="result" id="ritmoHistorico">-</td>
-</tr>
-
-<tr>
-<td>Stress Index</td>
-<td class="result" id="stress">-</td>
-</tr>
-
-<tr>
-<td>Horas Necessárias na Média</td>
-<td class="result" id="horasMedia">-</td>
-</tr>
-
-<tr>
-<td>Folga de Horas</td>
-<td class="result" id="folga">-</td>
-</tr>
-
-<tr>
-<td>% do Alvo Concluído</td>
-<td class="result" id="concluido">-</td>
-</tr>
-
-<tr>
-<td>1 Tweet a Cada</td>
-<td class="result" id="tweetCada">-</td>
-</tr>
-
-</table>
-
+  <h2>Histórico</h2>
+  <label for="contagens">Contagens diárias recentes (ideal: 14 a 30 dias)</label>
+  <textarea id="contagens" placeholder="Um número por dia, separados por espaço, vírgula ou linha"></textarea>
+  <div class="campos" style="margin-top:12px">
+    <div><label for="media">Média por dia (se não houver contagens)</label><input id="media" type="number" min="0" step="0.1" value="43.6"></div>
+    <div><label for="disp">Dispersão (se não houver contagens)</label><input id="disp" type="number" min="1" step="0.5" value="5"></div>
+  </div>
+  <p id="fonte" class="nota"></p>
 </div>
 
 <div class="card">
-<div id="status" class="status">
-—
-</div>
+  <div class="centro">Tempo restante</div>
+  <div id="count" class="big">--</div>
+  <div class="linha"><span>Horas restantes</span><span id="hrs">--</span></div>
+  <div class="linha"><span>Total final esperado</span><span id="esperado">--</span></div>
 </div>
 
+<div class="card">
+  <h2>Faixas do mercado</h2>
+  <div id="faixas"></div>
+  <button id="nova" type="button">+ Adicionar faixa</button>
+  <p class="nota">Máximo vazio = “atingir pelo menos o mínimo”. Os limites contam dentro da faixa.
+  O intervalo usa metade, uma vez e o dobro da dispersão; não cobre erro na média.
+  Edge = chance central menos preço, em pontos, sem taxas nem spread.</p>
+</div>
+
+<div class="card">
+  <h2>Ritmo para o mínimo da 1ª faixa</h2>
+  <div class="linha"><span>Distância</span><span id="dist">--</span></div>
+  <div class="linha"><span>Ritmo necessário</span><span id="rit">--</span></div>
+  <div class="linha"><span>Ritmo histórico</span><span id="hist">--</span></div>
+  <div class="linha"><span>Stress Index</span><span id="stress">--</span></div>
+  <div class="linha"><span>Folga</span><span id="folga">--</span></div>
+  <div class="bar"><div id="bar" class="fill"></div></div>
+  <p id="situacao" class="status"></p>
+</div>
+
+<div class="card centro">
+  <button id="limpar" type="button">Limpar dados salvos</button>
+  <p class="nota">Estimativa estatística que supõe ritmo igual em todas as horas. Não é recomendação de aposta.</p>
 </div>
 
 <script>
+const CHAVE = 'muskMeterPro.v2';
+const CAMPOS = ['atual', 'fim', 'contagens', 'media', 'disp'];
+const MINIMO_DIAS = 7;
+const $ = id => document.getElementById(id);
 
-const HORA_ENCERRAMENTO = 14;
-
-const campos = [
-"atual",
-"alvo",
-"fim",
-"media"
-];
-
-function salvar(){
- campos.forEach(id=>{
-   localStorage.setItem(
-     id,
-     document.getElementById(id).value
-   );
- });
+/* ---------- Dados salvos no navegador ---------- */
+function ler() {
+  try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch (e) { return {}; }
+}
+function salvar() {
+  const dados = { faixas: lerFaixas() };
+  CAMPOS.forEach(id => dados[id] = $(id).value);
+  try { localStorage.setItem(CHAVE, JSON.stringify(dados)); } catch (e) {}
 }
 
-function carregar(){
- campos.forEach(id=>{
-   const valor =
-     localStorage.getItem(id);
-
-   if(valor){
-     document.getElementById(id).value =
-       valor;
-   }
- });
-}
-
-function formatarTempo(seg){
-
- if(seg<=0) return "ENCERRADO";
-
- const dias =
-   Math.floor(seg/86400);
-
- const horas =
-   Math.floor((seg%86400)/3600);
-
- const minutos =
-   Math.floor((seg%3600)/60);
-
- return `${dias}d ${horas}h ${minutos}m`;
-}
-
-function calcular(){
-
- const atual =
-   Number(
-     document.getElementById("atual").value
-   );
-
- const alvo =
-   Number(
-     document.getElementById("alvo").value
-   );
-
- const media =
-   Number(
-     document.getElementById("media").value
-   );
-
- const dataTexto =
-   document.getElementById("fim").value;
-
- if(!dataTexto) return;
-
- const fim =
-   new Date(
-     dataTexto +
-     `T${String(HORA_ENCERRAMENTO).padStart(2,'0')}:00:00`
-   );
-
- const agora = new Date();
-
- let horasRestantes =
-   (fim - agora) / 3600000;
-
- if(horasRestantes < 0)
-   horasRestantes = 0;
-
- const distancia =
-   Math.max(0, alvo - atual);
-
- const ritmoNecessario =
-   distancia /
-   (horasRestantes || 1);
-
- const ritmoHistorico =
-   media / 24;
-
- const stress =
-   ritmoNecessario /
-   ritmoHistorico;
-
- const horasMedia =
-   distancia /
-   (ritmoHistorico || 1);
-
- const folga =
-   horasRestantes -
-   horasMedia;
-
- const concluido =
-   (atual/alvo)*100;
-
- document.getElementById("countdown")
-   .innerText =
-   formatarTempo(
-     Math.floor(
-      (fim-agora)/1000
-     )
-   );
-
- document.getElementById("horasRestantes")
-   .innerText =
-   horasRestantes.toFixed(1);
-
- document.getElementById("distancia")
-   .innerText =
-   distancia;
-
- document.getElementById("ritmoNecessario")
-   .innerText =
-   ritmoNecessario.toFixed(2);
-
- document.getElementById("ritmoHistorico")
-   .innerText =
-   ritmoHistorico.toFixed(2);
-
- document.getElementById("stress")
-   .innerText =
-   (stress*100).toFixed(1) + "%";
-
- document.getElementById("horasMedia")
-   .innerText =
-   horasMedia.toFixed(1);
-
- document.getElementById("folga")
-   .innerText =
-   folga.toFixed(1);
-
- document.getElementById("concluido")
-   .innerText =
-   concluido.toFixed(1) + "%";
-
- if(distancia===0){
-
-   document.getElementById("tweetCada")
-     .innerText =
-     "META ATINGIDA";
-
- }else{
-
-   const minutos =
-     60 / ritmoNecessario;
-
-   document.getElementById("tweetCada")
-     .innerText =
-     `${Math.floor(minutos)} min`;
-
- }
-
- const status =
-   document.getElementById("status");
-
- if(stress < 0.60){
-
-   status.className =
-   "status green";
-
-   status.innerText =
-   "🟢 CONFORTÁVEL";
-
- }else if(stress < 0.90){
-
-   status.className =
-   "status yellow";
-
-   status.innerText =
-   "🟡 ATENÇÃO";
-
- }else if(stress < 1.20){
-
-   status.className =
-   "status orange";
-
-   status.innerText =
-   "🟠 APERTADO";
-
- }else{
-
-   status.className =
-   "status red";
-
-   status.innerText =
-   "🔴 ACIMA DA MÉDIA";
-
- }
-}
-
-campos.forEach(id=>{
- document
-  .getElementById(id)
-  .addEventListener("input",()=>{
-    salvar();
-    calcular();
+/* ---------- Faixas ---------- */
+function criarFaixa(f = {}) {
+  const el = document.createElement('div');
+  el.className = 'faixa';
+  el.innerHTML = `
+    <div class="campos">
+      <label>Mínimo<input data-c="min" type="number" min="0" step="1"></label>
+      <label>Máximo<input data-c="max" type="number" min="0" step="1" placeholder="sem teto"></label>
+      <label>Preço (%)<input data-c="preco" type="number" min="0" max="100" step="0.1"></label>
+    </div>
+    <div class="resultado">
+      <div><span>Chance central</span><b data-r="chance">--</b></div>
+      <div><span>Intervalo</span><b data-r="intervalo">--</b></div>
+      <div><span>Edge (pontos)</span><b data-r="edge">--</b></div>
+    </div>
+    <p class="nota" data-r="obs"></p>
+    <button type="button" data-remover>Remover faixa</button>`;
+  el.querySelectorAll('input').forEach(i => {
+    i.value = f[i.dataset.c] ?? '';
+    i.oninput = atualizar;
   });
+  el.querySelector('[data-remover]').onclick = () => { el.remove(); atualizar(); };
+  $('faixas').appendChild(el);
+}
+function lerFaixas() {
+  return [...document.querySelectorAll('.faixa')].map(el => {
+    const f = {};
+    el.querySelectorAll('input').forEach(i => f[i.dataset.c] = i.value);
+    return f;
+  });
+}
+
+/* ---------- Cálculos ---------- */
+// Meio-dia em Nova York (considera o horário de verão dos EUA)
+function meioDiaNY(data) {
+  const t = new Date(data + 'T12:00:00Z');
+  const h = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', hourCycle: 'h23' }).format(t);
+  return new Date(t.getTime() + (12 - h) * 36e5);
+}
+
+// Média e dispersão (variância ÷ média) das contagens; senão usa os campos manuais
+function historico() {
+  const itens = $('contagens').value.split(/[\s,;]+/).filter(Boolean);
+  const invalidos = itens.filter(x => !/^\d+$/.test(x));
+  const manual = { media: Math.max(0, +$('media').value || 0), disp: Math.max(1, +$('disp').value || 1) };
+  if (invalidos.length) return { ...manual, aviso: true, texto: 'Contagens ignoradas. Valor inválido: "' + invalidos[0] + '". Usando os campos manuais.' };
+  if (itens.length < MINIMO_DIAS) {
+    const falta = itens.length ? ` (${itens.length} dia(s) informado(s); mínimo ${MINIMO_DIAS})` : '';
+    return { ...manual, aviso: itens.length > 0, texto: 'Usando os campos manuais' + falta + '.' };
+  }
+  const v = itens.map(Number), n = v.length;
+  const media = v.reduce((a, b) => a + b, 0) / n;
+  const variancia = v.reduce((a, b) => a + (b - media) ** 2, 0) / (n - 1);
+  const disp = media > 0 ? Math.max(1, variancia / media) : 1;
+  return { media, disp, texto: `Calibrado com ${n} dias: média ${media.toFixed(1)}/dia, dispersão ${disp.toFixed(1)}.` + (n < 14 ? ' Poucos dias: o ideal são 14 ou mais.' : '') };
+}
+
+// P(posts futuros >= k). Média = lam; variância = disp * lam (binomial negativa; disp = 1 é Poisson)
+function chanceMinima(k, lam, disp) {
+  if (k <= 0) return 1;
+  if (lam <= 0) return 0;
+  const poisson = disp <= 1.000001;
+  const r = poisson ? 0 : lam / (disp - 1);
+  const q = poisson ? 0 : 1 - 1 / disp;
+  let logP = poisson ? -lam : -r * Math.log(disp);
+  let soma = 0;
+  for (let n = 0; n < k; n++) {
+    soma += Math.exp(logP);
+    logP += poisson ? Math.log(lam / (n + 1)) : Math.log((n + r) / (n + 1) * q);
+  }
+  return Math.min(1, Math.max(0, 1 - soma));
+}
+
+// P(min <= total final <= max)
+function chanceFaixa(atual, min, max, lam, disp) {
+  const acimaDoMin = chanceMinima(min - atual, lam, disp);
+  const acimaDoMax = max === null ? 0 : chanceMinima(max - atual + 1, lam, disp);
+  return Math.max(0, acimaDoMin - acimaDoMax);
+}
+
+/* ---------- Tela ---------- */
+const inteiro = s => /^\d+$/.test(s.trim()) ? +s : null;
+function pct(p) {
+  if (p > 0.999 && p < 1) return '>99,9%';
+  if (p < 0.001 && p > 0) return '<0,1%';
+  return (p * 100).toFixed(1).replace('.', ',') + '%';
+}
+function tempo(s) {
+  if (s <= 0) return 'ENCERRADO';
+  return `${Math.floor(s / 86400)}d ${Math.floor(s % 86400 / 3600)}h ${Math.floor(s % 3600 / 60)}m ${Math.floor(s % 60)}s`;
+}
+
+function calc() {
+  const h = historico();
+  $('fonte').textContent = h.texto;
+  $('fonte').className = h.aviso ? 'nota aviso' : 'nota';
+
+  const atual = inteiro($('atual').value);
+  const fim = $('fim').value ? meioDiaNY($('fim').value) : null;
+  const ms = fim ? fim - new Date() : 0;
+  const horas = Math.max(0, ms / 36e5);
+  const ritmoHist = h.media / 24;
+  const lam = ritmoHist * horas;
+
+  $('horaFim').textContent = fim ? fim.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' no seu horário' : 'escolha a data';
+  $('count').textContent = fim ? tempo(ms / 1000) : '--';
+  $('hrs').textContent = fim ? horas.toFixed(1) : '--';
+  $('esperado').textContent = fim && atual !== null ? Math.round(atual + lam) : '--';
+
+  document.querySelectorAll('.faixa').forEach(el => {
+    const campo = c => el.querySelector(`[data-c="${c}"]`);
+    const saida = (r, t) => el.querySelector(`[data-r="${r}"]`).textContent = t;
+    const min = inteiro(campo('min').value);
+    const textoMax = campo('max').value;
+    const max = textoMax === '' ? null : inteiro(textoMax);
+    const preco = campo('preco').value === '' ? null : +campo('preco').value;
+    ['chance', 'intervalo', 'edge'].forEach(r => saida(r, '--'));
+
+    let erro = '';
+    if (atual === null) erro = 'Preencha a contagem atual (número inteiro).';
+    else if (!fim) erro = 'Escolha a data final.';
+    else if (min === null) erro = 'Preencha o mínimo (número inteiro).';
+    else if (textoMax !== '' && (max === null || max < min)) erro = 'O máximo deve ser um inteiro igual ou maior que o mínimo.';
+    else if (preco !== null && (preco < 0 || preco > 100)) erro = 'O preço deve estar entre 0 e 100.';
+    if (erro) return saida('obs', erro);
+
+    const [baixa, central, alta] = [Math.max(1, h.disp / 2), h.disp, h.disp * 2].map(d => chanceFaixa(atual, min, max, lam, d));
+    saida('chance', pct(central));
+    saida('intervalo', `${pct(Math.min(baixa, central, alta))} a ${pct(Math.max(baixa, central, alta))}`);
+    if (preco !== null && ms > 0) saida('edge', (central * 100 - preco).toFixed(1).replace('.', ','));
+
+    let obs = '';
+    if (max !== null && atual > max) obs = 'Teto já ultrapassado.';
+    else if (ms <= 0) obs = 'Prazo encerrado.';
+    else if (atual >= min) obs = max === null ? 'Mínimo já atingido.' : `Dentro da faixa; cabem mais ${max - atual}.`;
+    saida('obs', obs);
+  });
+
+  ritmo(atual, fim, ms, horas, ritmoHist);
+}
+
+function ritmo(atual, fim, ms, horas, ritmoHist) {
+  const primeira = lerFaixas()[0];
+  const min = primeira ? inteiro(primeira.min) : null;
+  const status = (t, cor) => { $('situacao').textContent = t; $('situacao').style.color = cor; };
+  $('hist').textContent = ritmoHist.toFixed(2) + '/h';
+  if (atual === null || min === null || !fim) {
+    ['dist', 'rit', 'stress', 'folga'].forEach(id => $(id).textContent = '--');
+    $('bar').style.width = '0';
+    document.title = 'Musk Meter Pro';
+    return status('Preencha os campos', '#94a3b8');
+  }
+  const falta = Math.max(0, min - atual);
+  const necessario = falta === 0 ? 0 : horas > 0 ? falta / horas : Infinity;
+  const stress = falta === 0 ? 0 : ritmoHist > 0 ? necessario / ritmoHist : Infinity;
+  const num = (v, casas, un) => isFinite(v) ? v.toFixed(casas) + un : '--';
+  $('dist').textContent = falta;
+  $('rit').textContent = num(necessario, 2, '/h');
+  $('stress').textContent = num(stress * 100, 1, '%');
+  $('folga').textContent = ritmoHist > 0 ? (horas - falta / ritmoHist).toFixed(1) + ' h' : '--';
+  $('bar').style.width = (min > 0 ? Math.min(100, atual / min * 100) : 100) + '%';
+  document.title = falta === 0 ? '✅ Mínimo atingido' : ms > 0 ? `🚀 ${falta} faltam` : 'Encerrado';
+  if (falta === 0) status('✅ MÍNIMO ATINGIDO', '#22c55e');
+  else if (ms <= 0) status('⏹ ENCERRADO SEM ATINGIR', '#ef4444');
+  else if (stress < 0.6) status('🟢 CONFORTÁVEL', '#22c55e');
+  else if (stress < 0.9) status('🟡 ATENÇÃO', '#eab308');
+  else if (stress < 1.2) status('🟠 APERTADO', '#f97316');
+  else status('🔴 ACIMA DA MÉDIA', '#ef4444');
+}
+
+function atualizar() { salvar(); calc(); }
+
+/* ---------- Início ---------- */
+const salvo = ler();
+CAMPOS.forEach(id => {
+  if (salvo[id] !== undefined) $(id).value = salvo[id];
+  $(id).oninput = atualizar;
 });
-
-carregar();
-calcular();
-
-setInterval(calcular,1000);
-
+(salvo.faixas || [{ min: '40', max: '', preco: '95' }]).forEach(criarFaixa);
+$('nova').onclick = () => { criarFaixa(); atualizar(); };
+$('limpar').onclick = () => {
+  if (!confirm('Apagar tudo o que foi preenchido?')) return;
+  try { localStorage.removeItem(CHAVE); } catch (e) {}
+  location.reload();
+};
+setInterval(calc, 1000);
+calc();
 </script>
-
 </body>
 </html>
