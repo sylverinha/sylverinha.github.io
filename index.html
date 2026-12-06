@@ -1,446 +1,369 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simulador VA</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0; padding: 0;
-      background: #f4f4f4;
-      color: #333;
-      transition: background 0.3s, color 0.3s;
-    }
-    body.dark {
-      background: #222;
-      color: #eee;
-    }
-    header {
-      background: #4CAF50;
-      color: white;
-      padding: 1rem;
-      text-align: center;
-    }
-    main {
-      max-width: 700px;
-      margin: auto;
-      padding: 1rem;
-    }
-    label {
-      display: block;
-      margin-top: 1rem;
-    }
-    input {
-      width: 100%;
-      padding: 0.5rem;
-      margin-top: 0.3rem;
-      border: 1px solid #ccc;
-      border-radius: 5px;
-    }
-    button {
-      margin-top: 1rem;
-      padding: 0.7rem;
-      background: #4CAF50;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-    button:hover {
-      background: #45a049;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1rem;
-    }
-    .actions button {
-      flex: 1;
-    }
-    .resultado, .historico {
-      margin-top: 2rem;
-      padding: 1rem;
-      background: white;
-      border-radius: 5px;
-      box-shadow: 0 0 5px rgba(0,0,0,0.1);
-    }
-    body.dark .resultado, body.dark .historico {
-      background: #333;
-      color: #eee;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 1rem;
-    }
-    th, td {
-      border: 1px solid #ddd;
-      padding: 0.5rem;
-      text-align: center;
-    }
-    th {
-      background: #f0f0f0;
-    }
-    body.dark th {
-      background: #444;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Musk Meter</title>
+
+<style>
+:root{
+    --bg:#0f172a;
+    --card:#1e293b;
+    --border:#334155;
+    --text:#f8fafc;
+    --green:#22c55e;
+    --yellow:#eab308;
+    --orange:#f97316;
+    --red:#ef4444;
+}
+
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Segoe UI,sans-serif;
+    padding:25px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+td{
+    padding:10px;
+    border-bottom:1px solid var(--border);
+}
+
+input{
+    width:100%;
+    background:#111827;
+    border:1px solid #374151;
+    border-radius:6px;
+    color:white;
+    padding:8px;
+    font-size:15px;
+}
+
+.result{
+    text-align:right;
+    font-weight:bold;
+}
+
+.status{
+    text-align:center;
+    font-size:32px;
+    font-weight:bold;
+}
+
+.green{color:var(--green);}
+.yellow{color:var(--yellow);}
+.orange{color:var(--orange);}
+.red{color:var(--red);}
+
+.counter{
+    text-align:center;
+    font-size:48px;
+    font-weight:bold;
+    margin-top:10px;
+    margin-bottom:15px;
+}
+</style>
 </head>
 <body>
-  <header>
-    <h1>Simulador Value Averaging (VA)</h1>
-    <p>Calcule e acompanhe seus aportes</p>
-  </header>
-  <main>
-    <label>Valor alvo (R$): 
-      <input type="number" id="alvo" placeholder="Ex: 1000">
-    </label>
-    <label>Patrimônio atual (R$): 
-      <input type="number" id="patrimonio" placeholder="Ex: 800">
-    </label>
-    <label>Crescimento desejado (% ao mês): 
-      <input type="number" id="crescimento" placeholder="Ex: 2">
-    </label>
-    <button onclick="calcularVA()">Calcular aporte</button>
-    <button onclick="simularMes()">Simular próximo mês</button>
 
-    <div class="actions">
-      <button onclick="salvarDados()">Salvar</button>
-      <button onclick="exportarJSON()">Exportar JSON</button>
-      <button onclick="exportarCSV()">Exportar CSV</button>
-      <input type="file" id="importarArquivo" style="display:none" onchange="importarDados(event)">
-      <button onclick="document.getElementById('importarArquivo').click()">Importar JSON</button>
-      <button onclick="resetarDados()">Resetar</button>
-      <button onclick="toggleDark()">Modo Escuro/Claro</button>
-    </div>
+<div class="container">
 
-    <div class="resultado" id="resultado"></div>
-    <div class="historico">
-      <h2>Histórico</h2>
-      <table id="tabelaHistorico">
-        <tr><th>Mês</th><th>Alvo</th><th>Patrimônio</th><th>Aporte</th></tr>
-      </table>
-    </div>
-    <canvas id="grafico"></canvas>
-  </main>
+<div class="card">
+<h1>🚀 Musk Meter</h1>
 
-  <script>
-    let historico = [];
+<table>
 
-    function calcularVA() {
-      const alvo = parseFloat(document.getElementById('alvo').value);
-      const patrimonio = parseFloat(document.getElementById('patrimonio').value);
-      const crescimento = parseFloat(document.getElementById('crescimento').value);
+<tr>
+<td>Atual</td>
+<td><input id="atual" type="number"></td>
+</tr>
 
-      if (isNaN(alvo) || isNaN(patrimonio) || isNaN(crescimento)) {
-        document.getElementById('resultado').innerHTML = "<p>Preencha todos os campos corretamente.</p>";
-        return;
-      }
+<tr>
+<td>Alvo</td>
+<td><input id="alvo" type="number"></td>
+</tr>
 
-      const alvoProximo = alvo * (1 + crescimento/100);
-      const aporteNecessario = Math.max(0, alvoProximo - patrimonio);
+<tr>
+<td>Data Final</td>
+<td><input id="fim" type="datetime-local"></td>
+</tr>
 
-      document.getElementById('resultado').innerHTML = `
-        <h2>Resultado</h2>
-        <p>Alvo do próximo mês: <strong>R$ ${alvoProximo.toFixed(2)}</strong></p>
-        <p>Patrimônio atual: <strong>R$ ${patrimonio.toFixed(2)}</strong></p>
-        <p>Aporte necessário: <strong>R$ ${aporteNecessario.toFixed(2)}</strong></p>
-      `;
-    }
+<tr>
+<td>Média Histórica / Dia</td>
+<td><input id="media" type="number" step="0.1"></td>
+</tr>
 
-    function simularMes() {
-      const alvo = parseFloat(document.getElementById('alvo').value);
-      const patrimonio = parseFloat(document.getElementById('patrimonio').value);
-      const crescimento = parseFloat(document.getElementById('crescimento').value);
+</table>
+</div>
 
-      if (isNaN(alvo) || isNaN(patrimonio) || isNaN(crescimento)) {
-        alert("Preencha todos os campos corretamente.");
-        return;
-      }
+<div class="card">
 
-      const novoAlvo = alvo * (1 + crescimento/100);
-      const aporte = Math.max(0, novoAlvo - patrimonio);
-      const novoPatrimonio = patrimonio + aporte;
+<div style="text-align:center;">
+Tempo Restante
+</div>
 
-      historico.push({mes: historico.length+1, alvo: novoAlvo, patrimonio: novoPatrimonio, aporte: aporte});
-      atualizarTabela();
-      atualizarGrafico();
+<div class="counter" id="countdown">
+--
+</div>
 
-      document.getElementById('alvo').value = novoAlvo.toFixed(2);
-      document.getElementById('patrimonio').value = novoPatrimonio.toFixed(2);
-    }
+</div>
 
-    function atualizarTabela() {
-      const tabela = document.getElementById('tabelaHistorico');
-      tabela.innerHTML = "<tr><th>Mês</th><th>Alvo</th><th>Patrimônio</th><th>Aporte</th></tr>";
-      historico.forEach(h => {
-        tabela.innerHTML += `<tr><td>${h.mes}</td><td>R$ ${h.alvo.toFixed(2)}</td><td>R$ ${h.patrimonio.toFixed(2)}</td><td>R$ ${h.aporte.toFixed(2)}</td></tr>`;
-      });
-    }
+<div class="card">
 
-    function atualizarGrafico() {
-      const ctx = document.getElementById('grafico').getContext('2d');
-      const labels = historico.map(h => "Mês " + h.mes);
-      const dadosAlvo = historico.map(h => h.alvo);
-      const dadosPatrimonio = historico.map(h => h.patrimonio);
+<table>
 
-      if (window.graficoVA) window.graficoVA.destroy();
-      window.graficoVA = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: labels,
-          datasets: [
-            {label: 'Alvo', data: dadosAlvo, borderColor: 'blue', fill: false},
-            {label: 'Patrimônio', data: dadosPatrimonio, borderColor: 'green', fill: false}
-          ]
+<tr>
+<td>Horas Restantes</td>
+<td class="result" id="horasRestantes"></td>
+</tr>
+
+<tr>
+<td>Distância</td>
+<td class="result" id="distancia"></td>
+</tr>
+
+<tr>
+<td>Ritmo Necessário (/h)</td>
+<td class="result" id="ritmoNecessario"></td>
+</tr>
+
+<tr>
+<td>Ritmo Histórico (/h)</td>
+<td class="result" id="ritmoHistorico"></td>
+</tr>
+
+<tr>
+<td>Stress Index</td>
+<td class="result" id="stress"></td>
+</tr>
+
+<tr>
+<td>Horas Necessárias na Média</td>
+<td class="result" id="horasMedia"></td>
+</tr>
+
+<tr>
+<td>Folga de Horas</td>
+<td class="result" id="folga"></td>
+</tr>
+
+<tr>
+<td>% do Alvo Concluído</td>
+<td class="result" id="concluido"></td>
+</tr>
+
+<tr>
+<td>1 Tweet a Cada</td>
+<td class="result" id="tweetCada"></td>
+</tr>
+
+</table>
+
+</div>
+
+<div class="card">
+<div id="status" class="status"></div>
+</div>
+
+</div>
+
+<script>
+
+const campos = ["atual","alvo","fim","media"];
+
+function salvar(){
+    campos.forEach(id=>{
+        localStorage.setItem(id,
+            document.getElementById(id).value);
+    });
+}
+
+function carregar(){
+    campos.forEach(id=>{
+        const valor=localStorage.getItem(id);
+        if(valor){
+            document.getElementById(id).value=valor;
         }
-      });
+    });
+}
+
+function formatarTempo(segundos){
+
+    if(segundos<=0) return "ENCERRADO";
+
+    let dias=Math.floor(segundos/86400);
+    let horas=Math.floor((segundos%86400)/3600);
+    let mins=Math.floor((segundos%3600)/60);
+
+    return `${dias}d ${horas}h ${mins}m`;
+}
+
+function calcular(){
+
+    const atual=
+        Number(atualInput.value);
+
+    const alvo=
+        Number(alvoInput.value);
+
+    const media=
+        Number(mediaInput.value);
+
+    const fim=
+        new Date(fimInput.value);
+
+    if(!alvo || !media || !fimInput.value) return;
+
+    const agora=new Date();
+
+    const horasRestantes=
+        Math.max(
+            0,
+            (fim-agora)/3600000
+        );
+
+    const segundosRestantes=
+        Math.max(
+            0,
+            (fim-agora)/1000
+        );
+
+    const distancia=Math.max(
+        0,
+        alvo-atual
+    );
+
+    const ritmoNecessario=
+        distancia/(horasRestantes||1);
+
+    const ritmoHistorico=
+        media/24;
+
+    const stress=
+        ritmoNecessario/ritmoHistorico;
+
+    const horasMedia=
+        distancia/(ritmoHistorico||1);
+
+    const folga=
+        horasRestantes-horasMedia;
+
+    const concluido=
+        (atual/alvo)*100;
+
+    let minutosPorTweet=
+        60/(ritmoNecessario||1);
+
+    document.getElementById("countdown")
+        .innerText=
+        formatarTempo(segundosRestantes);
+
+    horasRestantesEl.innerText=
+        horasRestantes.toFixed(1);
+
+    distanciaEl.innerText=
+        distancia;
+
+    ritmoNecessarioEl.innerText=
+        ritmoNecessario.toFixed(2);
+
+    ritmoHistoricoEl.innerText=
+        ritmoHistorico.toFixed(2);
+
+    stressEl.innerText=
+        (stress*100).toFixed(1)+"%";
+
+    horasMediaEl.innerText=
+        horasMedia.toFixed(1);
+
+    folgaEl.innerText=
+        folga.toFixed(1);
+
+    concluidoEl.innerText=
+        concluido.toFixed(1)+"%";
+
+    if(distancia===0){
+        tweetCadaEl.innerText=
+        "META ATINGIDA";
+    }
+    else{
+        tweetCadaEl.innerText=
+        `${Math.floor(minutosPorTweet)} min`;
     }
 
-    function salvarDados() {
-      const dados = {
-        alvo: document.getElementById('alvo').value,
-        patrimonio: document.getElementById('patrimonio').value,
-        crescimento: document.getElementById('crescimento').value,
-        historico: historico
-      };
-      localStorage.setItem("VA_dados", JSON.stringify(dados));
-      alert("Dados salvos!");
+    if(stress < 0.6){
+        status.innerHTML=
+        '<span class="green">🟢 CONFORTÁVEL</span>';
     }
+    else if(stress < 0.9){
+        status.innerHTML=
+        '<span class="yellow">🟡 ATENÇÃO</span>';
+    }
+    else if(stress < 1.2){
+        status.innerHTML=
+        '<span class="orange">🟠 APERTADO</span>';
+    }
+    else{
+        status.innerHTML=
+        '<span class="red">🔴 ACIMA DA MÉDIA</span>';
+    }
+}
 
-    function carregarDados() {
-      const dados = JSON.parse(localStorage.getItem("VA_dados"));
-      ifAqui está, Luna 💜 — um **HTML completo e atualizado** com todas as melhorias que conversamos, mas mantendo a simplicidade. Ele já traz:
+campos.forEach(id=>{
+    document
+    .getElementById(id)
+    .addEventListener("input",()=>{
+        salvar();
+        calcular();
+    });
+});
 
-- Histórico de aportes mês a mês.  
-- Botão **“Simular próximo mês”** que incrementa o alvo automaticamente e registra no histórico.  
-- Gráfico leve com **Chart.js** mostrando evolução do alvo e patrimônio.  
-- Botão para alternar **modo escuro/claro**.  
-- Botão **resetar dados** para limpar o LocalStorage.  
-- Exportação/Importação em **JSON** e também exportação em **CSV**.  
+const atualInput=document.getElementById("atual");
+const alvoInput=document.getElementById("alvo");
+const fimInput=document.getElementById("fim");
+const mediaInput=document.getElementById("media");
 
----
+const horasRestantesEl=document.getElementById("horasRestantes");
+const distanciaEl=document.getElementById("distancia");
+const ritmoNecessarioEl=document.getElementById("ritmoNecessario");
+const ritmoHistoricoEl=document.getElementById("ritmoHistorico");
+const stressEl=document.getElementById("stress");
+const horasMediaEl=document.getElementById("horasMedia");
+const folgaEl=document.getElementById("folga");
+const concluidoEl=document.getElementById("concluido");
+const tweetCadaEl=document.getElementById("tweetCada");
+const status=document.getElementById("status");
 
-```html
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simulador VA</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0; padding: 0;
-      background: #f4f4f4;
-      color: #333;
-      transition: background 0.3s, color 0.3s;
-    }
-    body.dark {
-      background: #222;
-      color: #eee;
-    }
-    header {
-      background: #4CAF50;
-      color: white;
-      padding: 1rem;
-      text-align: center;
-    }
-    main {
-      max-width: 700px;
-      margin: auto;
-      padding: 1rem;
-    }
-    label {
-      display: block;
-      margin-top: 1rem;
-    }
-    input {
-      width: 100%;
-      padding: 0.5rem;
-      margin-top: 0.3rem;
-      border: 1px solid #ccc;
-      border-radius: 5px;
-    }
-    button {
-      margin-top: 1rem;
-      padding: 0.7rem;
-      background: #4CAF50;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-    button:hover {
-      background: #45a049;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1rem;
-    }
-    .actions button {
-      flex: 1;
-    }
-    .resultado, .historico {
-      margin-top: 2rem;
-      padding: 1rem;
-      background: white;
-      border-radius: 5px;
-      box-shadow: 0 0 5px rgba(0,0,0,0.1);
-    }
-    body.dark .resultado, body.dark .historico {
-      background: #333;
-      color: #eee;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 1rem;
-    }
-    th, td {
-      border: 1px solid #ddd;
-      padding: 0.5rem;
-      text-align: center;
-    }
-    th {
-      background: #f0f0f0;
-    }
-    body.dark th {
-      background: #444;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>Simulador Value Averaging (VA)</h1>
-    <p>Calcule e acompanhe seus aportes</p>
-  </header>
-  <main>
-    <label>Valor alvo (R$): 
-      <input type="number" id="alvo" placeholder="Ex: 1000">
-    </label>
-    <label>Patrimônio atual (R$): 
-      <input type="number" id="patrimonio" placeholder="Ex: 800">
-    </label>
-    <label>Crescimento desejado (% ao mês): 
-      <input type="number" id="crescimento" placeholder="Ex: 2">
-    </label>
-    <button onclick="calcularVA()">Calcular aporte</button>
-    <button onclick="simularMes()">Simular próximo mês</button>
+carregar();
+calcular();
 
-    <div class="actions">
-      <button onclick="salvarDados()">Salvar</button>
-      <button onclick="exportarJSON()">Exportar JSON</button>
-      <button onclick="exportarCSV()">Exportar CSV</button>
-      <input type="file" id="importarArquivo" style="display:none" onchange="importarDados(event)">
-      <button onclick="document.getElementById('importarArquivo').click()">Importar JSON</button>
-      <button onclick="resetarDados()">Resetar</button>
-      <button onclick="toggleDark()">Modo Escuro/Claro</button>
-    </div>
+setInterval(calcular,1000);
 
-    <div class="resultado" id="resultado"></div>
-    <div class="historico">
-      <h2>Histórico</h2>
-      <table id="tabelaHistorico">
-        <tr><th>Mês</th><th>Alvo</th><th>Patrimônio</th><th>Aporte</th></tr>
-      </table>
-    </div>
-    <canvas id="grafico"></canvas>
-  </main>
+</script>
 
-  <script>
-    let historico = [];
-
-    function calcularVA() {
-      const alvo = parseFloat(document.getElementById('alvo').value);
-      const patrimonio = parseFloat(document.getElementById('patrimonio').value);
-      const crescimento = parseFloat(document.getElementById('crescimento').value);
-
-      if (isNaN(alvo) || isNaN(patrimonio) || isNaN(crescimento)) {
-        document.getElementById('resultado').innerHTML = "<p>Preencha todos os campos corretamente.</p>";
-        return;
-      }
-
-      const alvoProximo = alvo * (1 + crescimento/100);
-      const aporteNecessario = Math.max(0, alvoProximo - patrimonio);
-
-      document.getElementById('resultado').innerHTML = `
-        <h2>Resultado</h2>
-        <p>Alvo do próximo mês: <strong>R$ ${alvoProximo.toFixed(2)}</strong></p>
-        <p>Patrimônio atual: <strong>R$ ${patrimonio.toFixed(2)}</strong></p>
-        <p>Aporte necessário: <strong>R$ ${aporteNecessario.toFixed(2)}</strong></p>
-      `;
-    }
-
-    function simularMes() {
-      const alvo = parseFloat(document.getElementById('alvo').value);
-      const patrimonio = parseFloat(document.getElementById('patrimonio').value);
-      const crescimento = parseFloat(document.getElementById('crescimento').value);
-
-      if (isNaN(alvo) || isNaN(patrimonio) || isNaN(crescimento)) {
-        alert("Preencha todos os campos corretamente.");
-        return;
-      }
-
-      const novoAlvo = alvo * (1 + crescimento/100);
-      const aporte = Math.max(0, novoAlvo - patrimonio);
-      const novoPatrimonio = patrimonio + aporte;
-
-      historico.push({mes: historico.length+1, alvo: novoAlvo, patrimonio: novoPatrimonio, aporte: aporte});
-      atualizarTabela();
-      atualizarGrafico();
-
-      document.getElementById('alvo').value = novoAlvo.toFixed(2);
-      document.getElementById('patrimonio').value = novoPatrimonio.toFixed(2);
-    }
-
-    function atualizarTabela() {
-      const tabela = document.getElementById('tabelaHistorico');
-      tabela.innerHTML = "<tr><th>Mês</th><th>Alvo</th><th>Patrimônio</th><th>Aporte</th></tr>";
-      historico.forEach(h => {
-        tabela.innerHTML += `<tr><td>${h.mes}</td><td>R$ ${h.alvo.toFixed(2)}</td><td>R$ ${h.patrimonio.toFixed(2)}</td><td>R$ ${h.aporte.toFixed(2)}</td></tr>`;
-      });
-    }
-
-    function atualizarGrafico() {
-      const ctx = document.getElementById('grafico').getContext('2d');
-      const labels = historico.map(h => "Mês " + h.mes);
-      const dadosAlvo = historico.map(h => h.alvo);
-      const dadosPatrimonio = historico.map(h => h.patrimonio);
-
-      if (window.graficoVA) window.graficoVA.destroy();
-      window.graficoVA = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: labels,
-          datasets: [
-            {label: 'Alvo', data: dadosAlvo, borderColor: 'blue', fill: false},
-            {label: 'Patrimônio', data: dadosPatrimonio, borderColor: 'green', fill: false}
-          ]
-        }
-      });
-    }
-
-    function salvarDados() {
-      const dados = {
-        alvo: document.getElementById('alvo').value,
-        patrimonio: document.getElementById('patrimonio').value,
-        crescimento: document.getElementById('crescimento').value,
-        historico: historico
-      };
-      localStorage.setItem("VA_dados", JSON.stringify(dados));
-      alert("Dados salvos!");
-    }
-
-    function carregarDados() {
-      const dados = JSON.parse(localStorage.getItem("VA_dados"));
-      if (dados) {
-        document.getElementBy
+</body>
+</html>
