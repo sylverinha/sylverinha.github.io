@@ -2,90 +2,99 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Musk Meter</title>
 
 <style>
 :root{
-    --bg:#0f172a;
-    --card:#1e293b;
-    --border:#334155;
-    --text:#f8fafc;
-    --green:#22c55e;
-    --yellow:#eab308;
-    --orange:#f97316;
-    --red:#ef4444;
+  --bg:#0b1020;
+  --card:#1b2438;
+  --border:#334155;
+  --text:#f8fafc;
+  --green:#22c55e;
+  --yellow:#eab308;
+  --orange:#f97316;
+  --red:#ef4444;
+}
+
+*{
+  box-sizing:border-box;
 }
 
 body{
-    margin:0;
-    background:var(--bg);
-    color:var(--text);
-    font-family:Segoe UI,sans-serif;
-    padding:25px;
+  margin:0;
+  padding:25px;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Segoe UI,Arial,sans-serif;
 }
 
 .container{
-    max-width:900px;
-    margin:auto;
+  max-width:1000px;
+  margin:auto;
 }
 
 .card{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:20px;
-    margin-bottom:20px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:24px;
+  margin-bottom:20px;
 }
 
 h1{
-    text-align:center;
-    margin-bottom:25px;
+  text-align:center;
+  margin-top:0;
+  margin-bottom:25px;
 }
 
 table{
-    width:100%;
-    border-collapse:collapse;
+  width:100%;
+  border-collapse:collapse;
 }
 
 td{
-    padding:10px;
-    border-bottom:1px solid var(--border);
+  padding:14px;
+  border-bottom:1px solid var(--border);
 }
 
 input{
-    width:100%;
-    background:#111827;
-    border:1px solid #374151;
-    border-radius:6px;
-    color:white;
-    padding:8px;
-    font-size:15px;
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#0f172a;
+  color:white;
+  font-size:16px;
 }
 
 .result{
-    text-align:right;
-    font-weight:bold;
+  text-align:right;
+  font-weight:bold;
+}
+
+.countdown-label{
+  text-align:center;
+  font-size:20px;
+}
+
+.countdown{
+  text-align:center;
+  font-size:72px;
+  font-weight:bold;
+  margin-top:10px;
 }
 
 .status{
-    text-align:center;
-    font-size:32px;
-    font-weight:bold;
+  text-align:center;
+  font-size:34px;
+  font-weight:bold;
 }
 
 .green{color:var(--green);}
 .yellow{color:var(--yellow);}
 .orange{color:var(--orange);}
 .red{color:var(--red);}
-
-.counter{
-    text-align:center;
-    font-size:48px;
-    font-weight:bold;
-    margin-top:10px;
-    margin-bottom:15px;
-}
 </style>
 </head>
 <body>
@@ -93,40 +102,42 @@ input{
 <div class="container">
 
 <div class="card">
+
 <h1>🚀 Musk Meter</h1>
 
 <table>
 
 <tr>
 <td>Atual</td>
-<td><input id="atual" type="number"></td>
+<td><input id="atual" type="number" value="6"></td>
 </tr>
 
 <tr>
 <td>Alvo</td>
-<td><input id="alvo" type="number"></td>
+<td><input id="alvo" type="number" value="40"></td>
 </tr>
 
 <tr>
 <td>Data Final</td>
-<td><input id="fim" type="datetime-local"></td>
+<td><input id="fim" type="date"></td>
 </tr>
 
 <tr>
 <td>Média Histórica / Dia</td>
-<td><input id="media" type="number" step="0.1"></td>
+<td><input id="media" type="number" step="0.1" value="43.6"></td>
 </tr>
 
 </table>
+
 </div>
 
 <div class="card">
 
-<div style="text-align:center;">
-Tempo Restante
+<div class="countdown-label">
+Tempo Restante (encerramento às 14:00)
 </div>
 
-<div class="counter" id="countdown">
+<div id="countdown" class="countdown">
 --
 </div>
 
@@ -138,47 +149,47 @@ Tempo Restante
 
 <tr>
 <td>Horas Restantes</td>
-<td class="result" id="horasRestantes"></td>
+<td class="result" id="horasRestantes">-</td>
 </tr>
 
 <tr>
 <td>Distância</td>
-<td class="result" id="distancia"></td>
+<td class="result" id="distancia">-</td>
 </tr>
 
 <tr>
 <td>Ritmo Necessário (/h)</td>
-<td class="result" id="ritmoNecessario"></td>
+<td class="result" id="ritmoNecessario">-</td>
 </tr>
 
 <tr>
 <td>Ritmo Histórico (/h)</td>
-<td class="result" id="ritmoHistorico"></td>
+<td class="result" id="ritmoHistorico">-</td>
 </tr>
 
 <tr>
 <td>Stress Index</td>
-<td class="result" id="stress"></td>
+<td class="result" id="stress">-</td>
 </tr>
 
 <tr>
 <td>Horas Necessárias na Média</td>
-<td class="result" id="horasMedia"></td>
+<td class="result" id="horasMedia">-</td>
 </tr>
 
 <tr>
 <td>Folga de Horas</td>
-<td class="result" id="folga"></td>
+<td class="result" id="folga">-</td>
 </tr>
 
 <tr>
 <td>% do Alvo Concluído</td>
-<td class="result" id="concluido"></td>
+<td class="result" id="concluido">-</td>
 </tr>
 
 <tr>
 <td>1 Tweet a Cada</td>
-<td class="result" id="tweetCada"></td>
+<td class="result" id="tweetCada">-</td>
 </tr>
 
 </table>
@@ -186,177 +197,225 @@ Tempo Restante
 </div>
 
 <div class="card">
-<div id="status" class="status"></div>
+<div id="status" class="status">
+—
+</div>
 </div>
 
 </div>
 
 <script>
 
-const campos = ["atual","alvo","fim","media"];
+const HORA_ENCERRAMENTO = 14;
+
+const campos = [
+"atual",
+"alvo",
+"fim",
+"media"
+];
 
 function salvar(){
-    campos.forEach(id=>{
-        localStorage.setItem(id,
-            document.getElementById(id).value);
-    });
+ campos.forEach(id=>{
+   localStorage.setItem(
+     id,
+     document.getElementById(id).value
+   );
+ });
 }
 
 function carregar(){
-    campos.forEach(id=>{
-        const valor=localStorage.getItem(id);
-        if(valor){
-            document.getElementById(id).value=valor;
-        }
-    });
+ campos.forEach(id=>{
+   const valor =
+     localStorage.getItem(id);
+
+   if(valor){
+     document.getElementById(id).value =
+       valor;
+   }
+ });
 }
 
-function formatarTempo(segundos){
+function formatarTempo(seg){
 
-    if(segundos<=0) return "ENCERRADO";
+ if(seg<=0) return "ENCERRADO";
 
-    let dias=Math.floor(segundos/86400);
-    let horas=Math.floor((segundos%86400)/3600);
-    let mins=Math.floor((segundos%3600)/60);
+ const dias =
+   Math.floor(seg/86400);
 
-    return `${dias}d ${horas}h ${mins}m`;
+ const horas =
+   Math.floor((seg%86400)/3600);
+
+ const minutos =
+   Math.floor((seg%3600)/60);
+
+ return `${dias}d ${horas}h ${minutos}m`;
 }
 
 function calcular(){
 
-    const atual=
-        Number(atualInput.value);
+ const atual =
+   Number(
+     document.getElementById("atual").value
+   );
 
-    const alvo=
-        Number(alvoInput.value);
+ const alvo =
+   Number(
+     document.getElementById("alvo").value
+   );
 
-    const media=
-        Number(mediaInput.value);
+ const media =
+   Number(
+     document.getElementById("media").value
+   );
 
-    const fim=
-        new Date(fimInput.value);
+ const dataTexto =
+   document.getElementById("fim").value;
 
-    if(!alvo || !media || !fimInput.value) return;
+ if(!dataTexto) return;
 
-    const agora=new Date();
+ const fim =
+   new Date(
+     dataTexto +
+     `T${String(HORA_ENCERRAMENTO).padStart(2,'0')}:00:00`
+   );
 
-    const horasRestantes=
-        Math.max(
-            0,
-            (fim-agora)/3600000
-        );
+ const agora = new Date();
 
-    const segundosRestantes=
-        Math.max(
-            0,
-            (fim-agora)/1000
-        );
+ let horasRestantes =
+   (fim - agora) / 3600000;
 
-    const distancia=Math.max(
-        0,
-        alvo-atual
-    );
+ if(horasRestantes < 0)
+   horasRestantes = 0;
 
-    const ritmoNecessario=
-        distancia/(horasRestantes||1);
+ const distancia =
+   Math.max(0, alvo - atual);
 
-    const ritmoHistorico=
-        media/24;
+ const ritmoNecessario =
+   distancia /
+   (horasRestantes || 1);
 
-    const stress=
-        ritmoNecessario/ritmoHistorico;
+ const ritmoHistorico =
+   media / 24;
 
-    const horasMedia=
-        distancia/(ritmoHistorico||1);
+ const stress =
+   ritmoNecessario /
+   ritmoHistorico;
 
-    const folga=
-        horasRestantes-horasMedia;
+ const horasMedia =
+   distancia /
+   (ritmoHistorico || 1);
 
-    const concluido=
-        (atual/alvo)*100;
+ const folga =
+   horasRestantes -
+   horasMedia;
 
-    let minutosPorTweet=
-        60/(ritmoNecessario||1);
+ const concluido =
+   (atual/alvo)*100;
 
-    document.getElementById("countdown")
-        .innerText=
-        formatarTempo(segundosRestantes);
+ document.getElementById("countdown")
+   .innerText =
+   formatarTempo(
+     Math.floor(
+      (fim-agora)/1000
+     )
+   );
 
-    horasRestantesEl.innerText=
-        horasRestantes.toFixed(1);
+ document.getElementById("horasRestantes")
+   .innerText =
+   horasRestantes.toFixed(1);
 
-    distanciaEl.innerText=
-        distancia;
+ document.getElementById("distancia")
+   .innerText =
+   distancia;
 
-    ritmoNecessarioEl.innerText=
-        ritmoNecessario.toFixed(2);
+ document.getElementById("ritmoNecessario")
+   .innerText =
+   ritmoNecessario.toFixed(2);
 
-    ritmoHistoricoEl.innerText=
-        ritmoHistorico.toFixed(2);
+ document.getElementById("ritmoHistorico")
+   .innerText =
+   ritmoHistorico.toFixed(2);
 
-    stressEl.innerText=
-        (stress*100).toFixed(1)+"%";
+ document.getElementById("stress")
+   .innerText =
+   (stress*100).toFixed(1) + "%";
 
-    horasMediaEl.innerText=
-        horasMedia.toFixed(1);
+ document.getElementById("horasMedia")
+   .innerText =
+   horasMedia.toFixed(1);
 
-    folgaEl.innerText=
-        folga.toFixed(1);
+ document.getElementById("folga")
+   .innerText =
+   folga.toFixed(1);
 
-    concluidoEl.innerText=
-        concluido.toFixed(1)+"%";
+ document.getElementById("concluido")
+   .innerText =
+   concluido.toFixed(1) + "%";
 
-    if(distancia===0){
-        tweetCadaEl.innerText=
-        "META ATINGIDA";
-    }
-    else{
-        tweetCadaEl.innerText=
-        `${Math.floor(minutosPorTweet)} min`;
-    }
+ if(distancia===0){
 
-    if(stress < 0.6){
-        status.innerHTML=
-        '<span class="green">🟢 CONFORTÁVEL</span>';
-    }
-    else if(stress < 0.9){
-        status.innerHTML=
-        '<span class="yellow">🟡 ATENÇÃO</span>';
-    }
-    else if(stress < 1.2){
-        status.innerHTML=
-        '<span class="orange">🟠 APERTADO</span>';
-    }
-    else{
-        status.innerHTML=
-        '<span class="red">🔴 ACIMA DA MÉDIA</span>';
-    }
+   document.getElementById("tweetCada")
+     .innerText =
+     "META ATINGIDA";
+
+ }else{
+
+   const minutos =
+     60 / ritmoNecessario;
+
+   document.getElementById("tweetCada")
+     .innerText =
+     `${Math.floor(minutos)} min`;
+
+ }
+
+ const status =
+   document.getElementById("status");
+
+ if(stress < 0.60){
+
+   status.className =
+   "status green";
+
+   status.innerText =
+   "🟢 CONFORTÁVEL";
+
+ }else if(stress < 0.90){
+
+   status.className =
+   "status yellow";
+
+   status.innerText =
+   "🟡 ATENÇÃO";
+
+ }else if(stress < 1.20){
+
+   status.className =
+   "status orange";
+
+   status.innerText =
+   "🟠 APERTADO";
+
+ }else{
+
+   status.className =
+   "status red";
+
+   status.innerText =
+   "🔴 ACIMA DA MÉDIA";
+
+ }
 }
 
 campos.forEach(id=>{
-    document
-    .getElementById(id)
-    .addEventListener("input",()=>{
-        salvar();
-        calcular();
-    });
+ document
+  .getElementById(id)
+  .addEventListener("input",()=>{
+    salvar();
+    calcular();
+  });
 });
-
-const atualInput=document.getElementById("atual");
-const alvoInput=document.getElementById("alvo");
-const fimInput=document.getElementById("fim");
-const mediaInput=document.getElementById("media");
-
-const horasRestantesEl=document.getElementById("horasRestantes");
-const distanciaEl=document.getElementById("distancia");
-const ritmoNecessarioEl=document.getElementById("ritmoNecessario");
-const ritmoHistoricoEl=document.getElementById("ritmoHistorico");
-const stressEl=document.getElementById("stress");
-const horasMediaEl=document.getElementById("horasMedia");
-const folgaEl=document.getElementById("folga");
-const concluidoEl=document.getElementById("concluido");
-const tweetCadaEl=document.getElementById("tweetCada");
-const status=document.getElementById("status");
 
 carregar();
 calcular();
